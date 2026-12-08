@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+:root {
+  --app-shell-pad: 16px;
+  --app-card-pad: 16px;
+  --app-gap: 14px;
+}
+
+/* Breakpoint 1: Smartphone kecil (320px - 374px) */
+@media (max-width: 374px) {
+  :root {
+    --app-shell-pad: 12px;
+    --app-card-pad: 12px;
+    --app-gap: 10px;
+  }
+}
+
+/* Breakpoint 2: Smartphone standar (375px - 430px) */
+@media (min-width: 375px) and (max-width: 430px) {
+  :root {
+    --app-shell-pad: 14px;
+    --app-card-pad: 14px;
+    --app-gap: 12px;
+  }
+}
+
+/* Breakpoint 3: Smartphone besar (431px - 600px) */
+@media (min-width: 431px) and (max-width: 600px) {
+  :root {
+    --app-shell-pad: 16px;
+    --app-card-pad: 16px;
+    --app-gap: 14px;
+  }
+}
+
+/* Breakpoint 4: Tablet (601px - 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  :root {
+    --app-shell-pad: 18px;
+    --app-card-pad: 18px;
+    --app-gap: 16px;
+  }
+}
+
+/* Breakpoint 5: Desktop (> 1024px) */
+@media (min-width: 1025px) {
+  :root {
+    --app-shell-pad: 18px;
+    --app-card-pad: 18px;
+    --app-gap: 16px;
+  }
+}
+
+.safe-bottom-nav {
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.safe-top-header {
+  padding-top: max(6px, env(safe-area-inset-top));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-dark {
+  background: rgba(7, 26, 54, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 214, 255, 0.25);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(56, 214, 255, 0.38), 0 8px 24px rgba(22, 119, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(56, 214, 255, 0.65), 0 10px 30px rgba(22, 119, 255, 0.52);
+  }
+}
+
+@keyframes matchSuccess {
+  0% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes matchError {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 4.2s ease-in-out infinite;
+}
+
+.animate-neon-pulse {
+  animation: neonPulse 2.4s ease-in-out infinite;
+}
+
+.animate-match-success {
+  animation: matchSuccess 0.3s ease-out;
+}
+
+.animate-match-error {
+  animation: matchError 0.3s ease-in-out;
+}

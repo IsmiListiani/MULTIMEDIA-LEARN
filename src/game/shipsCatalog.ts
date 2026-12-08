@@ -1,0 +1,198 @@
+export interface GalaxyShipSpec {
+  id: string;
+  order: number;
+  name: string;
+  tierLabel: string;
+  price: number;
+  description: string;
+  specialEffect: string;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  fireRateMult: number;
+  speedMult: number;
+  damageBonus: number;
+  bonusSpreadShots: number;
+  stats: {
+    power: number;
+    fireRate: number;
+    speed: number;
+  };
+}
+
+export const GALAXY_SHIPS: GalaxyShipSpec[] = [
+  {
+    id: 'starter-fighter',
+    order: 1,
+    name: 'Sky Striker',
+    tierLabel: 'Starter',
+    price: 0,
+    description: 'Pesawat standar akademi multimedia dengan kendali seimbang dan laser stabil.',
+    specialEffect: 'Keseimbangan penuh untuk latihan orbit.',
+    primaryColor: '#1677FF',
+    secondaryColor: '#0F4FB8',
+    accentColor: '#38D6FF',
+    fireRateMult: 1,
+    speedMult: 1,
+    damageBonus: 0,
+    bonusSpreadShots: 0,
+    stats: { power: 45, fireRate: 50, speed: 55 },
+  },
+  {
+    id: 'blue-thunder',
+    order: 2,
+    name: 'Blue Thunder',
+    tierLabel: 'Interceptor',
+    price: 100,
+    description: 'Sayap sapuan depan aerodinamis dengan kecepatan manuver ekstra cepat.',
+    specialEffect: '+15% kecepatan terbang & proyektil biru tajam.',
+    primaryColor: '#0EA5E9',
+    secondaryColor: '#0369A1',
+    accentColor: '#7DD3FC',
+    fireRateMult: 1.08,
+    speedMult: 1.15,
+    damageBonus: 0,
+    bonusSpreadShots: 0,
+    stats: { power: 55, fireRate: 60, speed: 75 },
+  },
+  {
+    id: 'neon-hunter',
+    order: 3,
+    name: 'Neon Hunter',
+    tierLabel: 'Rapid Assault',
+    price: 220,
+    description: 'Pesawat pencegat jarum ganda dengan laju tembakan laser sangat rapat.',
+    specialEffect: '+20% kecepatan tembakan otomatis.',
+    primaryColor: '#2563EB',
+    secondaryColor: '#1E3A8A',
+    accentColor: '#38D6FF',
+    fireRateMult: 1.2,
+    speedMult: 1.1,
+    damageBonus: 0,
+    bonusSpreadShots: 0,
+    stats: { power: 60, fireRate: 76, speed: 70 },
+  },
+  {
+    id: 'shadow-wing',
+    order: 4,
+    name: 'Shadow Wing',
+    tierLabel: 'Stealth',
+    price: 360,
+    description: 'Desain sayap siluman lebar yang lincah menembus hujan peluru asteroid.',
+    specialEffect: '+20% kelincahan & tembakan samping presisi.',
+    primaryColor: '#334155',
+    secondaryColor: '#0F172A',
+    accentColor: '#38BDF8',
+    fireRateMult: 1.15,
+    speedMult: 1.22,
+    damageBonus: 1,
+    bonusSpreadShots: 0,
+    stats: { power: 68, fireRate: 68, speed: 84 },
+  },
+  {
+    id: 'plasma-fighter',
+    order: 5,
+    name: 'Plasma Fighter',
+    tierLabel: 'Energy Core',
+    price: 520,
+    description: 'Dilengkapi sepasang reaktor plasma biru yang memperkuat daya hancur laser.',
+    specialEffect: '+1 Damage laser dasar & tembakan cepat.',
+    primaryColor: '#0284C7',
+    secondaryColor: '#0C4A6E',
+    accentColor: '#67E8F9',
+    fireRateMult: 1.22,
+    speedMult: 1.12,
+    damageBonus: 1,
+    bonusSpreadShots: 0,
+    stats: { power: 78, fireRate: 74, speed: 72 },
+  },
+  {
+    id: 'cyber-dragon',
+    order: 6,
+    name: 'Cyber Dragon',
+    tierLabel: 'Heavy Wing',
+    price: 750,
+    description: 'Sayap bergerigi futuristik dengan meriam kembar dan energi tinggi.',
+    specialEffect: '+1 tembakan tambahan di sisi pesawat.',
+    primaryColor: '#4F46E5',
+    secondaryColor: '#1E1B4B',
+    accentColor: '#38D6FF',
+    fireRateMult: 1.25,
+    speedMult: 1.15,
+    damageBonus: 1,
+    bonusSpreadShots: 1,
+    stats: { power: 82, fireRate: 78, speed: 78 },
+  },
+  {
+    id: 'thunder-strike',
+    order: 7,
+    name: 'Thunder Strike',
+    tierLabel: 'Vanguard',
+    price: 980,
+    description: 'Kapal tempur lapis baja berat dengan kanon kembar penghancur alien elit.',
+    specialEffect: '+2 Damage tiap peluru & armor energi.',
+    primaryColor: '#1D4ED8',
+    secondaryColor: '#172554',
+    accentColor: '#FACC15',
+    fireRateMult: 1.28,
+    speedMult: 1.12,
+    damageBonus: 2,
+    bonusSpreadShots: 1,
+    stats: { power: 88, fireRate: 80, speed: 74 },
+  },
+  {
+    id: 'galaxy-phantom',
+    order: 8,
+    name: 'Galaxy Phantom',
+    tierLabel: 'Orbital',
+    price: 1250,
+    description: 'Mengusung cincin halo energi orbital untuk tembakan menyebar super cepat.',
+    specialEffect: '+30% fire rate & tembakan menyebar ganda.',
+    primaryColor: '#06B6D4',
+    secondaryColor: '#083344',
+    accentColor: '#A5F3FC',
+    fireRateMult: 1.32,
+    speedMult: 1.24,
+    damageBonus: 2,
+    bonusSpreadShots: 1,
+    stats: { power: 90, fireRate: 88, speed: 88 },
+  },
+  {
+    id: 'nova-valkyrie',
+    order: 9,
+    name: 'Nova Valkyrie',
+    tierLabel: 'Commander',
+    price: 1600,
+    description: 'Pesawat komandan berteknologi hiper-foton dengan output kerusakan masif.',
+    specialEffect: 'Semburan foton 3 jalur & gerak secepat kilat.',
+    primaryColor: '#6366F1',
+    secondaryColor: '#1E1B4B',
+    accentColor: '#F472B6',
+    fireRateMult: 1.38,
+    speedMult: 1.28,
+    damageBonus: 2,
+    bonusSpreadShots: 2,
+    stats: { power: 94, fireRate: 92, speed: 92 },
+  },
+  {
+    id: 'quantum-apex',
+    order: 10,
+    name: 'Quantum Apex',
+    tierLabel: 'Mythic Flagship',
+    price: 2200,
+    description: 'Puncak teknologi pesawat tempur Multimedia Galaxy dengan kekuatan penuh.',
+    specialEffect: 'Full power rate + burst multi-arah untuk taklukkan Boss.',
+    primaryColor: '#38D6FF',
+    secondaryColor: '#071A36',
+    accentColor: '#FDE047',
+    fireRateMult: 1.45,
+    speedMult: 1.35,
+    damageBonus: 3,
+    bonusSpreadShots: 2,
+    stats: { power: 100, fireRate: 98, speed: 98 },
+  },
+];
+
+export function getShipById(shipId: string): GalaxyShipSpec {
+  return GALAXY_SHIPS.find((s) => s.id === shipId) ?? GALAXY_SHIPS[0];
+}
